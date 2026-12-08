@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sepak Bola Mini — Mini Soccer Showdown</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="wrap">
+  <header id="topbar">
+    <div class="team home"><span class="dot red"></span><span id="nameHome">GARUDA</span></div>
+    <div id="scoreboard">
+      <span id="scoreHome">0</span><span class="dash">–</span><span id="scoreAway">0</span>
+      <span id="clock">02:00</span>
+    </div>
+    <div class="team away"><span id="nameAway">SAMUDRA</span><span class="dot blue"></span></div>
+    <div id="hudBtns">
+      <button id="btnPause" title="Jeda / Pause (P)">⏸</button>
+      <button id="btnSound" title="Suara / Sound (M)">🔊</button>
+      <button id="btnRestart" title="Ulangi / Restart (R)">↻</button>
+    </div>
+  </header>
+
+  <div id="stage">
+    <canvas id="game" width="960" height="600"></canvas>
+
+    <!-- Start screen -->
+    <div id="startScreen" class="overlay">
+      <h1>⚽ SEPAK BOLA MINI</h1>
+      <p class="sub">Mini Soccer Showdown &mdash; 5 lawan 5 &bull; Pertandingan 2 menit</p>
+      <div class="teams-line">
+        <span class="tag red">🔴 GARUDA (Kamu)</span>
+        <span class="vs">VS</span>
+        <span class="tag blue">🔵 SAMUDRA (Komputer)</span>
+      </div>
+      <div class="controls">
+        <div class="col">
+          <h3>🎮 Kontrol / Controls</h3>
+          <table>
+            <tr><td><kbd>W A S D</kbd> / <kbd>← ↑ ↓ →</kbd></td><td>Bergerak / Move</td></tr>
+            <tr><td><kbd>Spasi</kbd> / Space</td><td>Tembak / Shoot &bull; (bertahan: tekel / tackle)</td></tr>
+            <tr><td><kbd>X</kbd></td><td>Umpan / Pass ke teman</td></tr>
+            <tr><td><kbd>P</kbd></td><td>Jeda / Pause</td></tr>
+            <tr><td><kbd>R</kbd></td><td>Ulangi / Restart</td></tr>
+            <tr><td><kbd>M</kbd></td><td>Suara on/off / Sound</td></tr>
+          </table>
+        </div>
+        <div class="col">
+          <h3>📜 Aturan / Rules</h3>
+          <ul>
+            <li>Cetak gol ke gawang <b>kanan</b> (biru). Score into the <b>right</b> goal.</li>
+            <li>Pemain yang kamu kendalikan ditandai <b>lingkaran kuning</b> — otomatis pindah ke pemain terdekat bola.</li>
+            <li>Bola memantul di garis lapangan (arcade). Ball bounces off the lines.</li>
+            <li>Setelah gol: kick-off dari tengah. After a goal: kick-off.</li>
+            <li>Waktu habis = <b>Full Time</b>. Skor tertinggi menang!</li>
+          </ul>
+        </div>
+      </div>
+      <button id="btnStart" class="big">▶ &nbsp;MULAI PERTANDINGAN / START MATCH</button>
+      <p class="hint">atau tekan <kbd>Enter</kbd> &bull; or press <kbd>Enter</kbd></p>
+    </div>
+
+    <!-- Pause screen -->
+    <div id="pauseScreen" class="overlay hidden">
+      <h1>⏸ JEDA / PAUSED</h1>
+      <p class="sub">Istirahat dulu — pertandingan menunggu.</p>
+      <button id="btnResume" class="big">▶ &nbsp;LANJUT / RESUME</button>
+      <p class="hint">tekan <kbd>P</kbd> untuk lanjut &bull; press <kbd>P</kbd> to resume</p>
+    </div>
+
+    <!-- Full time screen -->
+    <div id="fulltimeScreen" class="overlay hidden">
+      <h1 id="ftTitle">🏆 FULL TIME!</h1>
+      <p id="ftResult" class="sub big-score">GARUDA 0 – 0 SAMUDRA</p>
+      <p id="ftWinner" class="winner"></p>
+      <div id="ftStats" class="stats"></div>
+      <button id="btnAgain" class="big">↻ &nbsp;MAIN LAGI / PLAY AGAIN</button>
+      <p class="hint">tekan <kbd>R</kbd> &bull; press <kbd>R</kbd></p>
+    </div>
+
+    <!-- Goal banner -->
+    <div id="goalBanner" class="hidden">GOOOL! 🎉</div>
+  </div>
+
+  <footer id="foot">
+    <span>Sepak Bola Mini — game sepak bola 5v5 original, dibuat dengan HTML5 Canvas &amp; WebAudio. Tanpa unduhan, tanpa internet.</span>
+    <span class="keys">Gerak: WASD / panah &nbsp;•&nbsp; Tembak: Spasi &nbsp;•&nbsp; Umpan: X &nbsp;•&nbsp; Jeda: P</span>
+  </footer>
+</div>
+<script src="game.js"></script>
+</body>
+</html>
